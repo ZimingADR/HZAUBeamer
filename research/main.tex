@@ -1,0 +1,153 @@
+% !TeX program = xelatex
+\documentclass[11pt,aspectratio=169]{beamer}
+% Optional font overrides, defined before \usetheme:
+% \newcommand\HZAUlatinfont{Arial}
+% \newcommand\HZAUcjkfont{Microsoft YaHei}
+\usetheme{HZAUResearch}
+\usepackage{amsmath,amssymb,booktabs}
+\usetikzlibrary{arrows.meta,positioning}
+\title{科研组会汇报标题}
+\subtitle{研究问题、实验设计与阶段性结果}
+\author{汇报人姓名}
+\institute{华中农业大学 · 学院 / 实验室}
+\date{\today}
+\begin{document}
+\begin{frame}[plain,noframenumbering]\titlepage\end{frame}
+\section{研究问题}
+\HZAUsectionpage{研究问题与整体设计}
+\begin{frame}{研究问题与分析思路}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.54\textwidth}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[HZAUDeep!22,line width=.5pt] (.22,.15)--(.22,3.15);
+\node[fill=white,inner sep=2pt,text=HZAUDeep,font=\small] at (.22,3) {01};
+\node[anchor=west,text=HZAUDeep,font=\normalsize] at (.75,3) {研究问题};
+\node[fill=white,inner sep=2pt,text=HZAUDeep,font=\small] at (.22,1.65) {02};
+\node[anchor=west,text=HZAUDeep,font=\normalsize] at (.75,1.65) {实验设计与分析方法};
+\node[fill=white,inner sep=2pt,text=HZAUDeep,font=\small] at (.22,.3) {03};
+\node[anchor=west,text=HZAUDeep,font=\normalsize] at (.75,.3) {结果证据与生物学解释};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.40\textwidth}
+\vspace{4mm}{\color{HZAUDeep}\textbf{表达建议}}\par\vspace{3mm}
+每页围绕一个问题或一项结果，用图和公式承担主要信息。\par\vspace{4mm}
+\textcolor{HZAUMuted}{此页为布局示例，请替换为真实研究内容。}
+\end{column}
+\end{columns}
+\end{frame}
+\section{方法}
+\begin{frame}{核心指标的归一化}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.61\textwidth}
+{\scriptsize\color{HZAUMuted} 方法与定义}\par\vspace{1.5mm}
+{\color{HZAUDeep}\rule{10mm}{1pt}}\par\vspace{1mm}
+{\large\bfseries\color{HZAUDeep} 核心指标的计算}\par\vspace{1mm}
+{\Large\[\displaystyle \widehat{p}_i=\frac{x_i}{\sum_{j=1}^{n}x_j}\]}
+\vspace{1mm}{\color{HZAUAccent!45}\rule{.98\linewidth}{.4pt}}\par\vspace{1mm}
+\small $x_i$：第 $i$ 个对象的观测值\par\vspace{1mm}
+$n$：参与归一化的对象数量
+\end{column}
+\begin{column}{.32\textwidth}
+\vspace{5mm}{\small\bfseries\color{HZAUDeep} 解读与使用}\par\vspace{3mm}
+{\small 指标表示单个观测值占总量的比例。}\par\vspace{5mm}
+{\color{HZAUDeep}\rule{7mm}{1pt}}\par\vspace{2mm}
+{\small\color{HZAUMuted}说明计算对象、单位，以及公式适用范围。}
+\end{column}
+\end{columns}
+\HZAUsource{公式仅用于展示排版；实际汇报请填写方法来源。}
+\end{frame}
+\section{结果}
+\HZAUsectionpage{结果展示与讨论}
+\begin{frame}{研究结果}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.64\textwidth}
+\begin{tikzpicture}
+\fill[HZAUPale] (0,0) rectangle (8.0,4.0);
+\draw[HZAUGreen!35,dashed] (0,0) rectangle (8.0,4.0);
+\node[align=center,text=HZAUMuted] at (4,2) {在此插入真实结果图\\保留坐标、单位、图例和样本量};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.31\textwidth}
+{\color{HZAUDeep}\textbf{观察}}\par\vspace{2mm}用一句话描述图中直接支持的结果。\par\vspace{5mm}
+{\color{HZAUDeep}\textbf{解释}}\par\vspace{2mm}区分结果、推测与后续验证。
+\end{column}
+\end{columns}
+\HZAUsource{来源：填写数据集或文献；示例中没有虚构实验数据。}
+\end{frame}
+\begin{frame}{不同对象的指标比较}
+\centering\vspace{4mm}
+\begin{tabular}{lcc}\toprule
+比较对象 & 指标 1 & 指标 2 \\\midrule
+实验组 & 待填 & 待填 \\
+对照组 & 待填 & 待填 \\\bottomrule
+\end{tabular}
+\vspace{7mm}\par\raggedright
+\textcolor{HZAUMuted}{根据数据类型补充单位、样本量、误差定义和统计检验。}
+\end{frame}
+\begin{frame}{两组响应随时间的变化}{示意曲线与虚构数值，仅用于展示版式}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.65\textwidth}
+{\scriptsize\color{HZAUMuted} 结果图 \quad \textcolor{HZAUDeep}{\rule{8mm}{1pt}}}\par\vspace{2mm}
+\centering
+\begin{tikzpicture}[x=.75cm,y=.78cm,font=\scriptsize]
+\foreach \y in {0,1,2,3} {\draw[HZAUDeep!12] (0,\y)--(8,\y);}
+\draw[HZAUDeep!70,thin] (0,3.4)--(0,0)--(8.2,0);
+\foreach \x/\lab in {0/0,2/2,4/4,6/6,8/8} {\draw (\x,0)--+(0,-.07);\node[below] at (\x,-.07) {\lab};}
+\foreach \y/\lab in {0/0,1/25,2/50,3/75} {\node[left] at (0,\y) {\lab};}
+\node[below] at (4,-.55) {Time};
+\node[rotate=90] at (-.85,1.7) {Response (a.u.)};
+\draw[HZAUDeep,very thick] plot[smooth] coordinates {(0,.35)(1,.65)(2,1.05)(3,1.55)(4,1.9)(5,2.25)(6,2.55)(7,2.7)(8,2.85)};
+\draw[HZAUAccent,very thick,densely dashed] plot[smooth] coordinates {(0,.3)(1,.5)(2,.8)(3,1.05)(4,1.25)(5,1.4)(6,1.5)(7,1.6)(8,1.7)};
+\draw[HZAUDeep,very thick] (3.4,3.65)--+(0.5,0) node[right,text=HZAUInk] {Group A};
+\draw[HZAUAccent,very thick,densely dashed] (6.1,3.65)--+(0.5,0) node[right,text=HZAUInk] {Group B};
+\end{tikzpicture}
+\HZAUsource{示意曲线：虚构数据，请替换为真实图表并标注来源。}
+\end{column}
+\begin{column}{.30\textwidth}
+\vspace{1mm}{\scriptsize\color{HZAUMuted} 结果解读}\par\vspace{3mm}
+{\color{HZAUDeep}\textbf{图中观察}}\par\vspace{2mm}
+\small 用一句话指出图中可直接观察的趋势。\par\vspace{5mm}
+{\color{HZAUDeep}\rule{9mm}{1.2pt}}\par\vspace{2mm}
+{\color{HZAUMuted}注明数据来源、样本量与统计方法。}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{实验设计与结果对照}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.485\textwidth}
+{\small\bfseries\color{HZAUDeep} A \hspace{1mm} 实验设计或参照结果}\par\vspace{2mm}
+\begin{tikzpicture}
+\fill[HZAUPale] (0,0) rectangle (6.5,3.1);
+\draw[HZAUDeep!22] (0,0) rectangle (6.5,3.1);
+\node[text=HZAUMuted,align=center] at (3.25,1.55) {插入图 A\\保留原图坐标与图例};
+\end{tikzpicture}
+\end{column}
+\begin{column}{.485\textwidth}
+{\small\bfseries\color{HZAUDeep} B \hspace{1mm} 主要结果或验证实验}\par\vspace{2mm}
+\begin{tikzpicture}
+\fill[HZAUPale] (0,0) rectangle (6.5,3.1);
+\draw[HZAUDeep!22] (0,0) rectangle (6.5,3.1);
+\node[text=HZAUMuted,align=center] at (3.25,1.55) {插入图 B\\标注样本量与统计信息};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{2mm}\HZAUsource{图源：填写论文、数据集或实验记录；两侧按需调整宽度。}
+\end{frame}
+\section{讨论}
+\begin{frame}{讨论与下一步}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.45\textwidth}
+{\color{HZAUDeep}\small 01}\par\vspace{3mm}
+{\HZAUdisplay\large\color{HZAUDeep}目前的认识}\par\vspace{4mm}
+概括证据支持的结果，并指出最关键的解释。
+\end{column}
+\begin{column}{.45\textwidth}
+{\color{HZAUDeep}\small 02}\par\vspace{3mm}
+{\HZAUdisplay\large\color{HZAUDeep}接下来要解决的问题}\par\vspace{4mm}
+列出最有信息量的验证实验或分析。
+\end{column}
+\end{columns}
+\end{frame}
+\thankyoupage
+\end{document}

@@ -4,6 +4,11 @@
 
 本模版基于 [Verona 主题](https://ctan.org/pkg/beamertheme-verona) 和 [BUCT Beamer Template](https://www.overleaf.com/latex/templates/beamer-for-buct/rndypbwvfxrp) 进行二次开发与定制，融入了华农的官方视觉形象识别系统。
 
+
+## 科研组会版
+
+新增独立的 [科研组会版](research/README-组会版.md)，提供适合图表、公式与结果讨论的开放式版式。原模板和使用方式保持不变。组会版使用 XeLaTeX，在 `research/` 目录下编译 `main.tex`。
+
 ## 📷 预览 (Preview)
 
 <div align="center">
