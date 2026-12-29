@@ -1,0 +1,224 @@
+% HZAU Research: academic presentation theme based on HZAUBeamer/Verona.
+% Distributed under LPPL 1.3 or later; see ../LICENSE.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemeHZAUResearch}[2026/12/29 Academic research theme]
+\RequirePackage{iftex}
+\ifXeTeX\else\PackageError{HZAUResearch}{Use XeLaTeX}{This theme requires XeLaTeX and xeCJK.}\fi
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+
+% User overrides: define any of these before \usetheme{HZAUResearch}.
+\providecommand\HZAUfontdir{fonts/}
+\providecommand\HZAUlatinfont{auto}
+\providecommand\HZAUcjkfont{auto}
+\providecommand\HZAUheadingfont{auto}
+\providecommand\HZAUlogo{attachments/hzau-informatics-final.pdf}
+\providecommand\HZAUlogowidth{67mm}
+\newcommand*\HZAU@auto{auto}
+
+% Track whether bundled fonts are missing so we warn only once.
+\newif\ifHZAU@missingbundled
+\HZAU@missingbundledfalse
+
+% --- Latin body font ---
+\ifx\HZAUlatinfont\HZAU@auto
+  \IfFileExists{\HZAUfontdir IBMPlexSansSC-Regular.ttf}{%
+    \IfFileExists{\HZAUfontdir IBMPlexSansSC-SemiBold.ttf}{%
+      \setmainfont[Path=\HZAUfontdir,BoldFont=IBMPlexSansSC-SemiBold.ttf]{IBMPlexSansSC-Regular.ttf}%
+      \setsansfont[Path=\HZAUfontdir,BoldFont=IBMPlexSansSC-SemiBold.ttf]{IBMPlexSansSC-Regular.ttf}%
+    }{%
+      \setmainfont[Path=\HZAUfontdir,AutoFakeBold=2]{IBMPlexSansSC-Regular.ttf}%
+      \setsansfont[Path=\HZAUfontdir,AutoFakeBold=2]{IBMPlexSansSC-Regular.ttf}%
+    }%
+  }{%
+    \HZAU@missingbundledtrue
+    \IfFontExistsTF{IBM Plex Sans SC}{%
+      \setmainfont{IBM Plex Sans SC}\setsansfont{IBM Plex Sans SC}%
+    }{\IfFontExistsTF{IBM Plex Sans}{%
+      \setmainfont{IBM Plex Sans}\setsansfont{IBM Plex Sans}%
+    }{\IfFontExistsTF{Noto Sans}{%
+      \setmainfont{Noto Sans}\setsansfont{Noto Sans}%
+    }{\IfFontExistsTF{Helvetica Neue}{%
+      \setmainfont{Helvetica Neue}\setsansfont{Helvetica Neue}%
+    }{\IfFontExistsTF{Arial}{%
+      \setmainfont{Arial}\setsansfont{Arial}%
+    }{%
+      % Keep TeX default Latin fonts if none of the above are installed.
+    }}}}}%
+  }%
+\else
+  \setmainfont{\HZAUlatinfont}\setsansfont{\HZAUlatinfont}%
+\fi
+
+% --- CJK body font ---
+\ifx\HZAUcjkfont\HZAU@auto
+  \IfFileExists{\HZAUfontdir IBMPlexSansSC-Regular.ttf}{%
+    \IfFileExists{\HZAUfontdir IBMPlexSansSC-SemiBold.ttf}{%
+      \setCJKmainfont[Path=\HZAUfontdir,BoldFont=IBMPlexSansSC-SemiBold.ttf]{IBMPlexSansSC-Regular.ttf}%
+      \setCJKsansfont[Path=\HZAUfontdir,BoldFont=IBMPlexSansSC-SemiBold.ttf]{IBMPlexSansSC-Regular.ttf}%
+    }{%
+      \setCJKmainfont[Path=\HZAUfontdir,AutoFakeBold=2]{IBMPlexSansSC-Regular.ttf}%
+      \setCJKsansfont[Path=\HZAUfontdir,AutoFakeBold=2]{IBMPlexSansSC-Regular.ttf}%
+    }%
+  }{%
+    \HZAU@missingbundledtrue
+    \IfFontExistsTF{IBM Plex Sans SC}{%
+      \setCJKmainfont{IBM Plex Sans SC}\setCJKsansfont{IBM Plex Sans SC}%
+    }{\IfFontExistsTF{PingFang SC}{%
+      \setCJKmainfont{PingFang SC}\setCJKsansfont{PingFang SC}%
+    }{\IfFontExistsTF{Microsoft YaHei}{%
+      \setCJKmainfont{Microsoft YaHei}\setCJKsansfont{Microsoft YaHei}%
+    }{\IfFontExistsTF{FandolHei}{%
+      \setCJKmainfont{FandolHei}\setCJKsansfont{FandolHei}%
+    }{\IfFontExistsTF{Noto Sans CJK SC}{%
+      \setCJKmainfont{Noto Sans CJK SC}\setCJKsansfont{Noto Sans CJK SC}%
+    }{\IfFontExistsTF{SimHei}{%
+      \setCJKmainfont[AutoFakeBold=2]{SimHei}\setCJKsansfont[AutoFakeBold=2]{SimHei}%
+    }{\IfFontExistsTF{Noto Sans SC}{%
+      \setCJKmainfont[AutoFakeBold=2]{Noto Sans SC}\setCJKsansfont[AutoFakeBold=2]{Noto Sans SC}%
+    }{%
+      \PackageError{HZAUResearch}{No CJK body font found}{%
+        Install the recommended font pack into \HZAUfontdir\space or define \string\HZAUcjkfont\space before \string\usetheme{HZAUResearch}.}%
+    }}}}}}}%
+  }%
+\else
+  \setCJKmainfont[AutoFakeBold=2]{\HZAUcjkfont}%
+  \setCJKsansfont[AutoFakeBold=2]{\HZAUcjkfont}%
+\fi
+
+% --- CJK heading font (serif display voice) ---
+\ifx\HZAUheadingfont\HZAU@auto
+  \IfFileExists{\HZAUfontdir NotoSerifSC-SemiBold.ttf}{%
+    \newCJKfontfamily\HZAUheading[Path=\HZAUfontdir]{NotoSerifSC-SemiBold.ttf}%
+  }{%
+    \HZAU@missingbundledtrue
+    \IfFontExistsTF{Songti SC}{%
+      \newCJKfontfamily\HZAUheading{Songti SC}%
+    }{\IfFontExistsTF{Source Han Serif SC}{%
+      \newCJKfontfamily\HZAUheading{Source Han Serif SC}%
+    }{\IfFontExistsTF{Noto Serif CJK SC}{%
+      \newCJKfontfamily\HZAUheading{Noto Serif CJK SC}%
+    }{\IfFontExistsTF{FandolSong}{%
+      \newCJKfontfamily\HZAUheading{FandolSong}%
+    }{\IfFontExistsTF{STSong}{%
+      \newCJKfontfamily\HZAUheading[AutoFakeBold=2]{STSong}%
+    }{\IfFontExistsTF{SimSun}{%
+      \newCJKfontfamily\HZAUheading[AutoFakeBold=2]{SimSun}%
+    }{\IfFontExistsTF{Noto Serif SC}{%
+      \newCJKfontfamily\HZAUheading[AutoFakeBold=2]{Noto Serif SC}%
+    }{%
+      \let\HZAUheading\normalfont
+    }}}}}}}%
+  }%
+\else
+  \newCJKfontfamily\HZAUheading[AutoFakeBold=2]{\HZAUheadingfont}%
+\fi
+
+\ifHZAU@missingbundled
+  \PackageWarning{HZAUResearch}{%
+    Recommended fonts not found in '\HZAUfontdir'; using system fallbacks.\MessageBreak
+    Download hzau-research-fonts.zip from GitHub Release 'research-fonts-v1'\MessageBreak
+    and extract it into '\HZAUfontdir' for the exact reference typography}%
+\fi
+
+% Backward-compatible emphasis helper (replaces the standalone Medium font file).
+\providecommand{\HZAUdisplay}{\bfseries}
+
+\usefonttheme{professionalfonts}
+
+\definecolor{HZAUGreen}{HTML}{075A3A}
+\definecolor{HZAUInk}{HTML}{202C29}
+\definecolor{HZAUMuted}{HTML}{596B65}
+\definecolor{HZAUPale}{HTML}{EFF5F1}
+\definecolor{HZAUAccent}{HTML}{C09A5B}
+\definecolor{HZAUDeep}{HTML}{173D35}
+
+\setbeamercolor{normal text}{fg=HZAUInk,bg=white}
+\setbeamercolor{structure}{fg=HZAUGreen}
+\setbeamercolor{frametitle}{fg=HZAUDeep,bg=white}
+\setbeamercolor{framesubtitle}{fg=HZAUMuted}
+\setbeamercolor{title}{fg=HZAUGreen}
+\setbeamercolor{subtitle}{fg=HZAUMuted}
+\setbeamercolor{block title}{fg=HZAUGreen}
+\setbeamercolor{block body}{fg=HZAUInk}
+\setbeamercolor{block title alerted}{fg=HZAUInk}
+\setbeamercolor{block body alerted}{fg=HZAUInk}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large,series=\mdseries}
+\setbeamerfont{frametitle}{size=\fontsize{17}{22}\selectfont,series=\mdseries}
+\setbeamerfont{framesubtitle}{size=\small,series=\mdseries}
+\setbeamerfont{block title}{series=\bfseries}
+\setbeamerfont{footline}{size=\fontsize{7}{8}\selectfont}
+
+\setbeamersize{text margin left=12mm,text margin right=12mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\small\textcolor{HZAUGreen}{$\blacktriangleright$}}
+\setbeamertemplate{itemize subitem}{\textcolor{HZAUGreen}{\textbullet}}
+
+% Open blocks: visual hierarchy comes from type and spacing, not filled boxes.
+\setbeamertemplate{block begin}{\par\vspace{2mm}{\usebeamerfont{block title}\color{HZAUDeep}\insertblocktitle\par}\vspace{2mm}{\color{HZAUDeep}\rule{8mm}{.8pt}}\par\vspace{2mm}\usebeamerfont{block body}\color{HZAUInk}}
+\setbeamertemplate{block end}{\par\vspace{3mm}}
+\setbeamertemplate{block alerted begin}{\par\vspace{2mm}{\usebeamerfont{block title alerted}\color{HZAUDeep}\insertblocktitle\par}\vspace{2mm}{\color{HZAUDeep}\rule{8mm}{.8pt}}\par\vspace{2mm}\usebeamerfont{block body alerted}\color{HZAUInk}}
+\setbeamertemplate{block alerted end}{\par\vspace{3mm}}
+\setbeamertemplate{caption}[numbered]
+
+% Open title, with a short typographic accent and generous breathing room.
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,leftskip=12mm,rightskip=12mm,vmode]{frametitle}%
+    \vspace{5mm}{\usebeamerfont{frametitle}\HZAUheading\strut\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else{\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\par}\fi
+    \vspace{1.5mm}{\color{HZAUDeep}\rule{18mm}{1pt}}{\color{HZAUDeep!24}\rule{\dimexpr\paperwidth-42mm\relax}{.4pt}}\par\vspace{1mm}%
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,rightskip=12mm]{normal text}%
+      \usebeamerfont{footline}\color{HZAUMuted}\hfill\insertframenumber
+    \end{beamercolorbox}%
+  }%
+}
+
+\setbeamertemplate{title page}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[HZAUDeep] (current page.north west) rectangle ([xshift=4mm]current page.south west);
+    \ifx\HZAUlogo\@empty\else
+      \node[anchor=north east,inner sep=0pt] at ([xshift=-11mm,yshift=-9mm]current page.north east) {\includegraphics[width=\HZAUlogowidth]{\HZAUlogo}};
+    \fi
+    \node[anchor=north west,inner sep=0pt,text=HZAUMuted,font=\fontsize{8}{10}\selectfont] at ([xshift=14mm,yshift=-13mm]current page.north west) {HZAU \quad / \quad RESEARCH SEMINAR};
+    \node[anchor=north west,inner sep=0pt,text width=.73\paperwidth,align=left] at ([xshift=14mm,yshift=-37mm]current page.north west) {{\HZAUheading\usebeamerfont{title}\mdseries\color{HZAUDeep}\inserttitle}\par\vspace{4mm}{\usebeamerfont{subtitle}\color{HZAUMuted}\insertsubtitle}};
+    \draw[HZAUAccent,line width=1.1pt] ([xshift=14mm,yshift=27mm]current page.south west) -- ++(20mm,0);
+    \node[anchor=south west,inner sep=0pt,text width=.75\paperwidth,align=left] at ([xshift=14mm,yshift=10mm]current page.south west) {{\normalsize\insertauthor}\quad {\small\color{HZAUMuted}\insertinstitute}\par\vspace{2mm}{\small\color{HZAUMuted}\insertdate}};
+  \end{tikzpicture}%
+}
+
+% Optional section divider: call immediately after \section{...}.
+\newcommand{\HZAUsectionpage}[1]{%
+  {\setbeamercolor{background canvas}{bg=HZAUDeep}%
+  \begin{frame}[plain,noframenumbering]
+    \begin{tikzpicture}[remember picture,overlay]
+      \draw[HZAUAccent,line width=1.2pt] ([xshift=11mm,yshift=27mm]current page.south west) -- ++(25mm,0);
+      \node[anchor=south west,inner sep=0pt,text=white!55,font=\fontsize{38}{42}\selectfont] at ([xshift=11mm,yshift=37mm]current page.south west) {\insertsectionnumber};
+      \node[anchor=south west,inner sep=0pt,text=white,text width=.78\paperwidth,font=\LARGE\HZAUheading] at ([xshift=11mm,yshift=16mm]current page.south west) {#1};
+      \node[anchor=south east,inner sep=0pt,text=white!55,font=\scriptsize] at ([xshift=-10mm,yshift=9mm]current page.south east) {HZAU RESEARCH SEMINAR};
+    \end{tikzpicture}%
+  \end{frame}}%
+}
+
+\newcommand{\HZAUsource}[1]{{\par\vspace{2.5mm}\raggedright\fontsize{7}{9}\selectfont\color{HZAUMuted}#1\par}}
+
+\newcommand{\thankyoupage}{%
+  {\setbeamercolor{background canvas}{bg=HZAUDeep}%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    {\LARGE\HZAUheading\color{white}谢谢聆听}\par
+    \vspace{3mm}{\color{HZAUAccent}\rule{24mm}{1pt}}\par
+    \vspace{3mm}{\large\color{white!75}Questions and discussion}
+    \vfill
+  \end{frame}}%
+}
+\endinput
